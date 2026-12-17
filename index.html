@@ -676,6 +676,86 @@
     }
     .controles .btn { border-color: rgba(201,164,106,.55); color: #8b672e; backdrop-filter: blur(8px); }
     @media (max-height: 500px) { .inicio { gap: 8px; } .inicio strong { font-size: 3.2rem; } }
+
+    /* ===== Paleta bebé: un color por página ===== */
+    .page[data-tema="0"] { --c1: #ffe4ec; --c2: #f48fb1; --c3: #b84d75; }
+    .page[data-tema="1"] { --c1: #ddf0ff; --c2: #79bce8; --c3: #3f789f; }
+    .page[data-tema="2"] { --c1: #def6e9; --c2: #72c9a0; --c3: #3d8062; }
+    .page[data-tema="3"] { --c1: #eee5ff; --c2: #ad91e3; --c3: #7256aa; }
+    .page[data-tema="4"] { --c1: #ffe8d9; --c2: #f5a27d; --c3: #ad5f41; }
+    .page[data-tema="5"] { --c1: #fff3c4; --c2: #e9bd45; --c3: #8d6d12; }
+    .page:not(.page-cover) {
+      background:
+        radial-gradient(circle at 100% 0%, var(--c1), transparent 62%),
+        radial-gradient(circle at 0% 100%, var(--c1), transparent 58%),
+        radial-gradient(circle, color-mix(in srgb, var(--c2) 17%, transparent) 2px, transparent 2.6px) 0 0 / 26px 26px,
+        #fffdf9;
+    }
+    .page-content::before {
+      border: 1.5px solid color-mix(in srgb, var(--c2) 60%, transparent);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.8), inset 0 0 0 5px color-mix(in srgb, var(--c2) 25%, transparent), 0 0 22px var(--c1);
+    }
+    .page-kicker, .dato-label, .hito-fecha { color: var(--c3); }
+    .page-heading { color: var(--c3); text-shadow: 0 2px 0 #fff; }
+    .polaroid-caption { color: var(--c3); }
+    .galeria-seis .polaroid-mini {
+      border: 0; border-radius: 12px;
+      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c2) 40%, #fff), 0 12px 26px color-mix(in srgb, var(--c2) 28%, transparent);
+    }
+    .galeria-seis .polaroid-mini::after { background: repeating-linear-gradient(-45deg, var(--c2) 0 6px, var(--c1) 6px 12px); opacity: .8; }
+    .galeria-seis .polaroid-mini-box { border-radius: 8px; color: var(--c3); background: linear-gradient(145deg, #fff, var(--c1)); }
+    .dato-card, .hito-item {
+      background: linear-gradient(160deg, rgba(255,255,255,.95), var(--c1));
+      border-color: color-mix(in srgb, var(--c2) 45%, transparent);
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--c2) 20%, transparent);
+    }
+    .escena-interactiva { border-color: var(--c2); background: linear-gradient(180deg, #e4f3ff, #fff0f6 55%, #fff8dc); }
+    .mes-badge { background: linear-gradient(145deg, #fff, var(--c2)); color: var(--c3); }
+    .linea { background: color-mix(in srgb, var(--c2) 45%, transparent); }
+    .page-footer { color: var(--c3); border-top-color: color-mix(in srgb, var(--c2) 35%, transparent); }
+
+    .page-cover, .inicio {
+      background:
+        radial-gradient(circle at 15% 12%, #ffd9e8, transparent 48%),
+        radial-gradient(circle at 90% 25%, #d5ecff, transparent 52%),
+        radial-gradient(circle at 15% 85%, #dcf5e8, transparent 52%),
+        radial-gradient(circle at 90% 92%, #fff0b8, transparent 48%),
+        #f1e8ff;
+      color: #7b5a8f; isolation: isolate;
+    }
+    .page-cover { border-color: #fff; position: relative; }
+    .cover-frame {
+      position: relative; z-index: 1; border: 2px solid #fff; background: rgba(255,255,255,.28);
+      box-shadow: 0 0 0 5px rgba(255,255,255,.28), 0 0 0 6px rgba(233,189,69,.55), inset 0 0 45px rgba(255,255,255,.65);
+    }
+    .cover-sub, .inicio > span { color: #8a659e; }
+    .cover-title, .inicio strong {
+      background: linear-gradient(100deg, #e66f9f, #a47ade 30%, #4f9fd0 55%, #d99a20 75%, #e66f9f);
+      background-size: 280% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .cover-date { background: rgba(255,255,255,.72); border-color: #fff; color: #7b5a8f; box-shadow: 0 8px 20px rgba(140,100,170,.15); }
+    #svgPortadaWrap, .inicio .osito-inicio {
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,143,177,.38), rgba(173,145,227,.22) 52%, transparent 71%);
+    }
+    .inicio .osito-inicio { width: min(210px, 34vmin); padding: 8px; }
+    .inicio .btn { background: linear-gradient(120deg, #f48fb1, #ad91e3 55%, #79bce8); color: #fff; box-shadow: 0 12px 28px rgba(173,145,227,.45); }
+    .controles .btn { border-color: #fff; color: #7256aa; box-shadow: 0 6px 16px rgba(140,100,170,.2); }
+
+    .inicio > :not(.magia) { position: relative; z-index: 1; }
+    .magia { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .magia i {
+      position: absolute; bottom: -12%; font-style: normal; opacity: 0;
+      animation: subir var(--t) linear var(--d) infinite;
+    }
+    @keyframes subir {
+      0% { transform: translate(0, 0) rotate(-10deg); opacity: 0; }
+      12% { opacity: .8; }
+      50% { transform: translate(18px, -60vh) rotate(12deg); }
+      88% { opacity: .65; }
+      100% { transform: translate(-10px, -118vh) rotate(-8deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .magia { display: none; } }
   </style>
 </head>
 <body>
@@ -1050,6 +1130,21 @@
       }
 
       const paginas = Array.from(document.querySelectorAll(".page"));
+      paginas.forEach((p, i) => { p.dataset.tema = i % 6; });
+      // Globos, estrellas y corazones flotando en portadas e inicio
+      const figuras = ["🎈", "⭐", "💗", "☁️", "✨", "🍼", "🦋", "🌸", "💛", "🧸"];
+      document.querySelectorAll(".page-cover, .inicio").forEach((el) => {
+        const capa = document.createElement("div");
+        capa.className = "magia";
+        capa.setAttribute("aria-hidden", "true");
+        figuras.forEach((f, k) => {
+          const i = document.createElement("i");
+          i.textContent = f;
+          i.style.cssText = `left:${4 + k * 9.3}%;font-size:${16 + (k * 7) % 17}px;--t:${11 + (k * 3) % 8}s;--d:${-k * 1.9}s`;
+          capa.appendChild(i);
+        });
+        el.appendChild(capa);
+      });
       let layout, pageFlip = null;
 
       function actualizarCentradoSolapa(indicePagina) {
